@@ -22,10 +22,13 @@ npm run dev                           # nodemon
 # Front (http://localhost:5173). Vite reenvía /api a localhost:3000
 cd Front
 npm run dev
-npm run build                         # única verificación automática disponible
+npm run build                         # verifica que el front compile
+
+# Pruebas automatizadas de la API (desde Backend/, con Supabase local corriendo)
+npm test
 ```
 
-No hay tests automatizados ni linter configurados. Las pruebas son manuales según el plan `Evidencias/docs/Plan_de_Pruebas_Bomberos_completado.xlsx` (casos `MTC_xxxx - HUxx-<tipo>`), con evidencia en `Evidencias/Pruebas/Sprint N/<caso>/`.
+Pruebas automatizadas de la API: `npm test` desde `Backend/` (`node:test`, sin dependencias; ver `Backend/README.md`). Corren contra Supabase local con el seed, levantan la app en un puerto libre y borran los datos que crean; `test/helpers.js` se niega a correr si `PGHOST` no es local. Una prueba nueva crea sus propios datos con los helpers (`crearVehiculo`, `crearUsuario`) y los anota en `registroDeDatos()`; nunca deja cambios en las filas del seed. No hay linter ni pruebas del front. El resto de las pruebas son manuales según el plan `Evidencias/docs/Plan_de_Pruebas_Bomberos_completado.xlsx` (casos `MTC_xxxx - HUxx-<tipo>`), con evidencia en `Evidencias/Pruebas/Sprint N/<caso>/`.
 
 Postgres local: `postgresql://postgres:postgres@127.0.0.1:55322/postgres`, Studio en http://127.0.0.1:55323. Puertos en el rango 553xx a propósito. Consultas rápidas: `docker exec supabase_db_sigmave psql -U postgres -d postgres -c "..."`. Los usuarios de prueba (un usuario por rol en cada compañía, más dos administradores) están en la tabla del README y en `Backend/supabase/seed.sql`.
 
