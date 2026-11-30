@@ -1,0 +1,67 @@
+# ============================================================
+# Pruebas automatizadas de la API (Fase 2/Backend/test)
+# ============================================================
+# Corre "npm test" en cada push y pull request que toque el backend, para
+# que un cambio que rompe un flujo crítico (login, alcance por compañía,
+# flujo de una falla, validaciones) se vea antes de publicarlo.
+#
+# La base es una Supabase LOCAL dentro del runner: se levanta solo
+# Postgres (el resto de los servicios no se usan) y "supabase start"
+# aplica las migraciones y el seed. Nunca se conecta a la base de la nube.
+# JWT_SECRET se genera en cada corrida: solo firma sesiones de prueba.
+
+name: Pruebas de la API
+
+on:
+  push:
+    paths:
+      - "Fase 2/Backend/**"
+      - ".github/workflows/pruebas-api.yml"
+  pull_request:
+    paths:
+      - "Fase 2/Backend/**"
+      - ".github/workflows/pruebas-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: npm test (Backend)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Fase 2/Backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Fase 2/Backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Levantar Supabase local (solo Postgres, con migraciones y seed)
+        run: npx supabase start -x gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+
+      - name: Preparar .env
+        run: |
+          cp .env.example .env
+          echo "JWT_SECRET=$(openssl rand -hex 48)" >> "$GITHUB_ENV"
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Detener Supabase
+        if: always()
+        run: npx supabase stop --no-backup
