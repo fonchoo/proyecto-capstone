@@ -32,3 +32,8 @@ Con la flota grande, p95 1571 ms: también dentro del criterio.
 
 Archivos: 02_resultados_crudos.json (todas las medidas) · 03_script_carga.mjs (generador de carga, sin dependencias;
 uso: node 03_script_carga.mjs ../../../../README.md salida.json 10,25,50 30, con la API local en el puerto 3000).
+
+CAPTURA DE LA TERMINAL (04_terminal_prueba_de_carga.png): repetición del 30-11-2026 con el mismo script y los mismos
+niveles (10, 25 y 50 usuarios, 30 s), solo para dejar la salida de la terminal como imagen. Cada ejecución da tiempos
+algo distintos; esta también cumple el criterio: 0 errores, todas HTTP 200, p95 del Dashboard 168 / 325 / 620 ms.
+Los resultados registrados en el plan son los del 24-11-2026 (arriba y en 02_resultados_crudos.json).

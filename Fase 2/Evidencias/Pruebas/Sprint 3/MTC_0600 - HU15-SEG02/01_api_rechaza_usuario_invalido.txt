@@ -28,3 +28,7 @@ Sesión: admin@admin.cl (cookie de sesión enviada a mano, sin pasar por el form
 
 3. ¿Se creó el registro? GET /api/usuarios: 8 usuarios antes y 8 usuarios después -> no se creó.
 Resultado: 400 con un mensaje bajo cada campo inválido (rut, nombre_completo, email, password e id_rol); el usuario no se crea.
+
+Captura de la terminal (03_terminal_api_rechaza_usuario_invalido.png): la misma prueba repetida el 30-11-26 con
+02_script_prueba_api.mjs. Mismo resultado: HTTP 400 con los 5 campos rechazados y el usuario no se crea. El listado
+muestra 10 usuarios en vez de 8 porque después se crearon Pedro Soto y María O'Higgins (MTC_0370 y MTC_0580).

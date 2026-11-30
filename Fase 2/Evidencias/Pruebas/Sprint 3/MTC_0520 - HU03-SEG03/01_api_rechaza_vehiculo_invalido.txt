@@ -28,3 +28,7 @@ Sesión: inspector.c1@sigmave.cl (cookie de sesión enviada a mano, sin pasar po
 
 3. ¿Se creó el registro? GET /api/vehiculos: 3 vehículos antes y 3 vehículos después -> no se creó.
 Resultado: 400 con un mensaje bajo cada campo inválido (nomenclatura, tipo, patente, marca y año); el vehículo no se crea.
+
+Captura de la terminal (03_terminal_api_rechaza_vehiculo_invalido.png): la misma prueba repetida el 30-11-26 con
+02_script_prueba_api.mjs. Mismo resultado: HTTP 400 con los 5 campos rechazados y el vehículo no se crea. El listado
+muestra 5 vehículos en vez de 3 porque después se registraron B-21 y B-22 en otras pruebas (MTC_0490 y MTC_0510).
